@@ -38,11 +38,60 @@ package pixel_pkg;
       // TODO: Sort the color values using the swap method 
       // Value_1 and value_2 will end up being the median values
   
+      for (int i = 0; i < 3; i++) begin
+        if (value_0 > value_1) begin
+          swap = value_0;
+          value_0 = value_1;
+          value_1 = swap;
+        end
+        if (value_1 > value_2) begin
+          swap = value_1;
+          value_1 = value_2;
+          value_2 = swap;
+        end
+        if (value_2 > value_3) begin
+          swap = value_2;
+          value_2 = value_3;
+          value_3 = swap;
+        end
+      end
 
       // TODO: Find and return the adverage of value_1 + value_2 
       // Return this value in the variable 'find_median_channel'
+      // Adds 1 for rounding purposes
+      median_sum = value_1 + value_2 + 1;
+      find_median_channel = median_sum >> 1;  // Divides by two
 
     end
   endfunction
+
+  function automatic pixel_t find_median_pixel(
+    input pixel_t pixel_0_i,
+    input pixel_t pixel_1_i,
+    input pixel_t pixel_2_i,
+    input pixel_t pixel_3_i
+  );
+    begin
+      find_median_pixel.red = find_median_channel(
+        pixel_0_i.red,
+        pixel_1_i.red,
+        pixel_2_i.red,
+        pixel_3_i.red
+      );
+      find_median_pixel.green = find_median_channel(
+        pixel_0_i.green,
+        pixel_1_i.green,
+        pixel_2_i.green,
+        pixel_3_i.green
+      );
+      find_median_pixel.blue = find_median_channel(
+        pixel_0_i.blue,
+        pixel_1_i.blue,
+        pixel_2_i.blue,
+        pixel_3_i.blue
+      );
+    end
+  endfunction
+      
 
 endpackage

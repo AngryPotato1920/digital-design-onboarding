@@ -27,11 +27,17 @@ module median_filter_v2 #(
   // TODO: Below this enum, declare two instances of 'state_t',
   // One should represent the current state, then next represents the next state
   typedef enum logic [1:0] {IDLE, CALCULATE} state_t;
+  state_t current_state, next_state;
 
 
   // Row/Col Counters
   // TODO: Use the local parameters above to create an x_counter and a y_counter
   // Each counter needs an _q signal to store the counter value, and an _d signal to update that value
+logic [X_COUNTER_W-1:0] x_counter_d;
+logic [X_COUNTER_W-1:0] x_counter_q;
+logic [Y_COUNTER_W-1:0] y_counter_d;
+logic [Y_COUNTER_W-1:0] y_counter_q;
+
 
 
   // Storage Buffer to hold pixels
@@ -39,6 +45,16 @@ module median_filter_v2 #(
   pixel_t                 pixel_shift_reg_q[SHIFT_REG_W];
   pixel_t                 kernel           [KERNEL_LEN] [KERNEL_LEN];
   pixel_t                 pixel_d;
+
+  pixel_t                 top_left_pixel;
+  pixel_t                 top_right_pixel;
+  pixel_t                 bottom_left_pixel; 
+  pixel_t                 bottom_right_pixel;
+
+  assign bottom_right_pixel = pixel_i;
+  assign bottom_left_pixel  = current_row_prev_pixel_q;
+  assign top_right_pixel    = line_buffer_q [IMAGE_LEN];
+  assign top_left_pixel     = previous_row_prev_pixel_q;
 
   // Control Signals
   logic x_inbounds;
@@ -49,15 +65,27 @@ module median_filter_v2 #(
 
   // TODO: Write a combinational process to check if things are inbounds based on the current X and Y count
   // If the x counter is inbounds, set x_inbounds = 1, if y counter is inbounds, set y_inbounds = 1, else 0
+  always_comb begin
+    x_inbounds = row_counter_q != '0 && pixel_valid_i;
+    y_inbounds = col_counter_q != '0 && pixel_valid_i;
+  end
 
   // TODO: write a combinational process that shifts the input pixel into pixel_shift_reg_d
   // Make sure to check that the input pixel is valid.
+  always_comb begin
+    if (pixel_valid_i) begin
+      pixel_shift_reg_d[0] = pixel_i;
+      pixel_shift_reg_d[1:SHIFT_REG_W-1] = pixel_shift_reg_q[0:SHIFT_REG_W-2];
+    end
+  end
+
+  
   
   // Compute next State
   always_comb begin
     // TODO: Place your default values here to avoid latches
 
-
+    case ()
     // TODO Write a case statement here to decode the next state logic
     // This is the 1st process in your two process FSM
   end
@@ -73,6 +101,10 @@ module median_filter_v2 #(
   // TODO: Instatitate an instance of the 'median_kernel_calc' module
   // This look in the folder for to see median_kernel_calc's input and output ports
   // HINT: Pass the entire kernel as the input into the module
+  median_kernel_calc median_kernel_calc_instance (
+    .kernel_i(kernel),
+    .pixel_o(pixel_d)
+  );
 
   // TODO: Write a synchronous clocked block to update our registers
   // Make sure that this block has a synchronous, active high reset
