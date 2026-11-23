@@ -143,6 +143,7 @@ module median_filter #(
       y_counter_q <= y_counter_d;
       pixel_o <= pixel_d;
       done_o <= done_q;
+      pixel_valid_o <= kernel_valid;
     end
   end
 
