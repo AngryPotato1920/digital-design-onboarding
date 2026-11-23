@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 package pixel_pkg;
   localparam int PIXEL_W    = 8;  // Every color channel is 8 bits wide
   localparam int KERNEL_LEN = 2;  // We are using a 2x2 kernel
@@ -26,7 +28,7 @@ package pixel_pkg;
     logic [PIXEL_W-1:0] value_1;
     logic [PIXEL_W-1:0] value_2;
     logic [PIXEL_W-1:0] value_3;
-    logic [PIXEL_W-1:0] swap_value;
+    logic [PIXEL_W-1:0] swap;
     logic [PIXEL_W:0]   median_sum;
 
     begin

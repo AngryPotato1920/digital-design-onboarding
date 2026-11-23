@@ -1,0 +1,8 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Starting_Files/0_pixel_pkg.sv
+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Starting_Files/median_filter.sv
+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Starting_Files/median_kernel_calc.sv
+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/tb/median_filter_tb.sv

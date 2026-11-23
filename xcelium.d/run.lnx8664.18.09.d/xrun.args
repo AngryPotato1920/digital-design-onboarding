@@ -1,0 +1,11 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-64bit
+-access
+r
+./week2/median_pixel_filter/src/Starting_Files/0_pixel_pkg.sv
+./week2/median_pixel_filter/src/Starting_Files/median_filter.sv
+./week2/median_pixel_filter/src/Starting_Files/median_kernel_calc.sv
+./week2/median_pixel_filter/tb/median_filter_tb.sv

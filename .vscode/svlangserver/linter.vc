@@ -1,0 +1,13 @@
+-v /home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Solution_v1/pixel_pkg.sv
+-v /home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Solution_v2/pixel_pkg.sv
+-v /home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Starting_Files/pixel_pkg.sv
+-v /home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Solution_v2/a_pixel_pkg.sv
+-v /home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Starting_Files/0_pixel_pkg.sv
++incdir+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Solution_v1
++incdir+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Solution_v2
++incdir+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Starting_Files
++incdir+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/tb
++incdir+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Solution_v1
++incdir+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Solution_v2
++incdir+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/src/Starting_Files
++incdir+/home/lcf2143/silicats/digital-design-onboarding/week2/median_pixel_filter/tb

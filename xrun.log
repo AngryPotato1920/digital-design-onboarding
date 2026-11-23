@@ -1,0 +1,57 @@
+xrun(64): 18.09-s011: (c) Copyright 1995-2019 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	18.09-s011: Started on Nov 23, 2026 at 09:42:29 CST
+xrun
+	-64bit
+	-access r
+	./week2/median_pixel_filter/src/Starting_Files/0_pixel_pkg.sv
+	./week2/median_pixel_filter/src/Starting_Files/median_filter.sv
+	./week2/median_pixel_filter/src/Starting_Files/median_kernel_calc.sv
+	./week2/median_pixel_filter/tb/median_filter_tb.sv
+Recompiling... reason: file './week2/median_pixel_filter/src/Starting_Files/median_filter.sv' is newer than expected.
+	expected: Mon Nov 23 09:41:42 2026
+	actual:   Mon Nov 23 09:42:27 2026
+file: ./week2/median_pixel_filter/src/Starting_Files/median_filter.sv
+	module worklib.median_filter:sv
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		pixel_pkg
+		$unit_0x7a4dc1b7
+		median_filter_tb
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.median_kernel_calc:sv <0x0e905bdf>
+			streams:   1, words:  1974
+		worklib.median_filter:sv <0x6ed51e37>
+			streams:  14, words:  9766
+		worklib.median_filter_tb:sv <0x75819d2f>
+			streams:   9, words: 21293
+		worklib.pixel_pkg:sv <0x51ac8579>
+			streams:   2, words:  1555
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Verilog packages:        1       1
+		Registers:              65      65
+		Scalar wires:            8       -
+		Vectored wires:          6       -
+		Always blocks:           7       7
+		Initial blocks:          1       1
+		Pseudo assignments:      6       6
+		Compilation units:       1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.median_filter_tb:sv
+Loading snapshot worklib.median_filter_tb:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /vol/cadence2018/XCELIUM1809/tools/xcelium/files/xmsimrc
+xcelium> run
+FAIL: expected 9 outputs, got 0.
+FAIL: saw 1 mismatch(es).
+Simulation complete via $finish(1) at time 266 NS + 0
+./week2/median_pixel_filter/tb/median_filter_tb.sv:203     $finish;
+xcelium> exit
+TOOL:	xrun(64)	18.09-s011: Exiting on Nov 23, 2026 at 09:42:31 CST  (total: 00:00:02)

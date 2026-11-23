@@ -126,9 +126,9 @@ module median_filter_tb;
     mismatch_count  = 0;
     done_count      = 0;
 
-    input_path    = "tb/test_vectors/input_pixels.csv";
-    expected_path = "tb/test_vectors/expected_pixels.csv";
-    output_path   = "tb/output_pixels.csv";
+    input_path    = "./week2/median_pixel_filter/tb/test_vectors/input_pixels.csv";
+    expected_path = "./week2/median_pixel_filter/tb/test_vectors/expected_pixels.csv";
+    output_path   = "./week2/median_pixel_filter/tb/output_pixels.csv";
 
     scan_count = $value$plusargs("INPUT=%s", input_path);
     scan_count = $value$plusargs("EXPECTED=%s", expected_path);

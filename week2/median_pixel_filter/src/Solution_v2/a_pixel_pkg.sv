@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 package pixel_pkg;
   localparam int PIXEL_W    = 8;  // Every color channel is 8 bits wide
   localparam int KERNEL_LEN = 2;  // We are using a 2x2 kernel

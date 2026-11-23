@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 import pixel_pkg::*;
 
 module median_filter #(

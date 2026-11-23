@@ -1,6 +1,8 @@
+`timescale 1ns/1ps
+
 import pixel_pkg::*;
 
-module median_filter_v2 #(
+module median_filter #(
   parameter int IMAGE_LEN    = 1080,
   parameter int IMAGE_HEIGHT = 720
 ) (
@@ -33,10 +35,10 @@ module median_filter_v2 #(
   // Row/Col Counters
   // TODO: Use the local parameters above to create an x_counter and a y_counter
   // Each counter needs an _q signal to store the counter value, and an _d signal to update that value
-logic [X_COUNTER_W-1:0] x_counter_d;
-logic [X_COUNTER_W-1:0] x_counter_q;
-logic [Y_COUNTER_W-1:0] y_counter_d;
-logic [Y_COUNTER_W-1:0] y_counter_q;
+  logic [X_COUNTER_W-1:0] x_counter_d;
+  logic [X_COUNTER_W-1:0] x_counter_q;
+  logic [Y_COUNTER_W-1:0] y_counter_d;
+  logic [Y_COUNTER_W-1:0] y_counter_q;
 
 
 
@@ -46,23 +48,11 @@ logic [Y_COUNTER_W-1:0] y_counter_q;
   pixel_t                 kernel           [KERNEL_LEN] [KERNEL_LEN];
   pixel_t                 pixel_d;
 
-//idfk
-  // pixel_t                 top_left_pixel;
-  // pixel_t                 top_right_pixel;
-  // pixel_t                 bottom_left_pixel; 
-  // pixel_t                 bottom_right_pixel;
-
-  // assign bottom_right_pixel = pixel_i;
-  // assign bottom_left_pixel  = current_row_prev_pixel_q;
-  // assign top_right_pixel    = line_buffer_q [IMAGE_LEN];
-  // assign top_left_pixel     = previous_row_prev_pixel_q;
-
   // Control Signals
   logic x_inbounds;
   logic y_inbounds;
   logic kernel_valid;
-
-  logic done_d;
+  logic done_q;
 
   // TODO: Write a combinational process to check if things are inbounds based on the current X and Y count
   // If the x counter is inbounds, set x_inbounds = 1, if y counter is inbounds, set y_inbounds = 1, else 0
@@ -85,20 +75,18 @@ logic [Y_COUNTER_W-1:0] y_counter_q;
   // Compute next State
   always_comb begin
     // TODO: Place your default values here to avoid latches
-    done_o = '0;
-    x_counter_d = x_counter_q;
-    y_counter_d = y_counter_q;
-
     case (current_state)
       IDLE: begin
         x_counter_d = '0;
         y_counter_d = '0;
+        done_q = '0;
+        kernel_valid = '0;
         if (start_i) begin
           next_state = CALCULATE;
         end
       end 
       
-      COMPUTE: begin
+      CALCULATE: begin
         if (pixel_valid_i) begin
           x_counter_d = x_counter_q + 1;
           kernel_valid = x_inbounds && y_inbounds;
@@ -107,10 +95,16 @@ logic [Y_COUNTER_W-1:0] y_counter_q;
             y_counter_d = y_counter_q + 1;
             if (y_counter_q == IMAGE_HEIGHT - 1) begin
               next_state = IDLE;
-              done_o = '1;
+              done_q = '1;
             end
           end
         end
+      end
+      default: begin
+        x_counter_d = '0;
+        y_counter_d = '0;
+        done_q = '0;
+        kernel_valid = '0;
       end
     endcase
     // TODO Write a case statement here to decode the next state logic
@@ -143,11 +137,12 @@ logic [Y_COUNTER_W-1:0] y_counter_q;
       done_o <= '0;
       pixel_valid_o <= '0;
     end else begin
-      state_q <= state_d;
+      current_state <= next_state;
       pixel_shift_reg_q <= pixel_shift_reg_d;
       x_counter_q <= x_counter_d;
       y_counter_q <= y_counter_d;
       pixel_o <= pixel_d;
+      done_o <= done_q;
     end
   end
 
