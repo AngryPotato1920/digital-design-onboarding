@@ -1,50 +1,93 @@
 xrun(64): 18.09-s011: (c) Copyright 1995-2019 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	18.09-s011: Started on Nov 23, 2026 at 09:47:08 CST
+TOOL:	xrun(64)	18.09-s011: Started on Nov 30, 2026 at 21:03:22 CST
 xrun
 	-64bit
+	-gui
 	-access r
-	./week2/median_pixel_filter/src/Starting_Files/0_pixel_pkg.sv
-	./week2/median_pixel_filter/src/Starting_Files/median_filter.sv
-	./week2/median_pixel_filter/src/Starting_Files/median_kernel_calc.sv
-	./week2/median_pixel_filter/tb/median_filter_tb.sv
-Recompiling... reason: file './week2/median_pixel_filter/src/Starting_Files/median_filter.sv' is newer than expected.
-	expected: Mon Nov 23 09:42:27 2026
-	actual:   Mon Nov 23 09:47:06 2026
-file: ./week2/median_pixel_filter/src/Starting_Files/median_filter.sv
-	module worklib.median_filter:sv
+	../physical-design-onboarding/median_filter/Frontend/Synthesis/filter_syn.sv
+	./week2/median_pixel_filter/tb/filter_tb.sv
+	-v /vol/ece303/genus_tutorial/NangateOpenCellLibrary.v
+file: /vol/ece303/genus_tutorial/NangateOpenCellLibrary.v
+	module NangateOpenCellLibrary.AND2_X1:v
 		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.AND3_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.AND4_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.AOI21_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.AOI221_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.AOI222_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.AOI22_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.DFF_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.FA_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.HA_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.INV_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.INV_X16:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.INV_X32:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.MUX2_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.NAND2_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.NAND3_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.NAND4_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.NOR2_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.NOR2_X4:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.NOR3_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.NOR4_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.OAI211_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.OAI21_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.OAI221_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.OAI221_X2:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.OAI222_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.OAI22_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.OR2_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.OR3_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.SDFF_X1:v
+		errors: 0, warnings: 0
+	module NangateOpenCellLibrary.XNOR2_X1:v
+		errors: 0, warnings: 0
+	primitive NangateOpenCellLibrary.ng_xbuf:v
+		errors: 0, warnings: 0
+file: /vol/ece303/genus_tutorial/NangateOpenCellLibrary.v
+	primitive NangateOpenCellLibrary.seq_DFF_X1:v
+		errors: 0, warnings: 0
+	primitive NangateOpenCellLibrary.seq_SDFF_X1:v
+		errors: 0, warnings: 0
+		Caching library 'NangateOpenCellLibrary' ....... Done
 		Caching library 'worklib' ....... Done
 	Elaborating the design hierarchy:
-	Top level design units:
-		pixel_pkg
-		$unit_0x7a4dc1b7
-		median_filter_tb
-xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
-	Building instance overlay tables: .................... Done
-	Generating native compiled code:
-		worklib.median_filter:sv <0x652dd86e>
-			streams:  14, words:  9878
-	Building instance specific data structures.
-	Loading native compiled code:     .................... Done
-	Design hierarchy summary:
-		                 Instances  Unique
-		Modules:                 3       3
-		Verilog packages:        1       1
-		Registers:              65      65
-		Scalar wires:            8       -
-		Vectored wires:          6       -
-		Always blocks:           7       7
-		Initial blocks:          1       1
-		Pseudo assignments:      6       6
-		Compilation units:       1       1
-		Simulation timescale:  1ps
-	Writing initial simulation snapshot: worklib.median_filter_tb:sv
-Loading snapshot worklib.median_filter_tb:sv .................... Done
-xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
-xcelium> source /vol/cadence2018/XCELIUM1809/tools/xcelium/files/xmsimrc
-xcelium> run
-PASS: median filter output matched expected CSV.
-Simulation complete via $finish(1) at time 266 NS + 0
-./week2/median_pixel_filter/tb/median_filter_tb.sv:203     $finish;
-xcelium> exit
-TOOL:	xrun(64)	18.09-s011: Exiting on Nov 23, 2026 at 09:47:08 CST  (total: 00:00:00)
+    .pixel_i       (pixel_i),
+           |
+xmelab: *E,CUVPOM (./week2/median_pixel_filter/tb/filter_tb.sv,35|11): Port name 'pixel_i' is invalid or has multiple connections.
+    .pixel_o       (pixel_o)
+           |
+xmelab: *E,CUVPOM (./week2/median_pixel_filter/tb/filter_tb.sv,38|11): Port name 'pixel_o' is invalid or has multiple connections.
+    .IMAGE_LEN    (4),
+                   |
+xmelab: *E,CUTMIP (./week2/median_pixel_filter/tb/filter_tb.sv,28|19): Too many module instance parameter assignments (definition in file ../physical-design-onboarding/median_filter/Frontend/Synthesis/filter_syn.sv, line 1062).
+xrun: *E,ELBERR: Error during elaboration (status 1), exiting.
+TOOL:	xrun(64)	18.09-s011: Exiting on Nov 30, 2026 at 21:03:24 CST  (total: 00:00:02)

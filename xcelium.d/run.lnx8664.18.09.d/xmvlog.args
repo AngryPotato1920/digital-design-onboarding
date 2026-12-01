@@ -5,10 +5,10 @@
 -XLMODE
 ./xcelium.d/run.lnx8664.18.09.d
 -RUNMODE
-./week2/median_pixel_filter/src/Starting_Files/0_pixel_pkg.sv
-./week2/median_pixel_filter/src/Starting_Files/median_filter.sv
-./week2/median_pixel_filter/src/Starting_Files/median_kernel_calc.sv
-./week2/median_pixel_filter/tb/median_filter_tb.sv
+../physical-design-onboarding/median_filter/Frontend/Synthesis/filter_syn.sv
+./week2/median_pixel_filter/tb/filter_tb.sv
+-VFILE
+/vol/ece303/genus_tutorial/NangateOpenCellLibrary.v
 -CDSLIB
 ./xcelium.d/run.lnx8664.18.09.d/cdsrun.lib
 -HDLVAR

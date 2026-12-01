@@ -1,7 +1,6 @@
 define XMSIMRC	( /vol/cadence2018/XCELIUM1809/tools/xcelium/files/xmsimrc, ~/.xmsimrc )
 include ./hdlrun.var
-define SNAPSHOT worklib.median_filter_tb:sv
+include ./xllibs/hdl.var
+define SNAPSHOT worklib.filter_tb:sv
 DEFINE RUNMODEDEFAULT 1
-DEFINE LIB_MAP ( + => worklib )
-define ELAB_SNAPSHOT
-define SNAPSHOT worklib.median_filter_tb:sv
+DEFINE LIB_MAP ($LIB_MAP, + => worklib )

@@ -57,58 +57,62 @@ module median_filter #(
   // TODO: Write a combinational process to check if things are inbounds based on the current X and Y count
   // If the x counter is inbounds, set x_inbounds = 1, if y counter is inbounds, set y_inbounds = 1, else 0
   always_comb begin
-    x_inbounds = x_counter_q != '0 && pixel_valid_i;
-    y_inbounds = y_counter_q != '0 && pixel_valid_i;
+    x_inbounds = (x_counter_q != '0) && pixel_valid_i;
+    y_inbounds = (y_counter_q != '0) && pixel_valid_i;
   end
 
-  // TODO: write a combinational process that shifts the input pixel into pixel_shift_reg_d
-  // Make sure to check that the input pixel is valid.
   always_comb begin
+    pixel_shift_reg_d = pixel_shift_reg_q;
     if (pixel_valid_i) begin
       pixel_shift_reg_d[0] = pixel_i;
       pixel_shift_reg_d[1:SHIFT_REG_W-1] = pixel_shift_reg_q[0:SHIFT_REG_W-2];
     end
   end
 
-  
-  
-  // Compute next State
   always_comb begin
-    // TODO: Place your default values here to avoid latches
+    // Defaults prevent latches
+    next_state   = current_state;
+    x_counter_d  = x_counter_q;
+    y_counter_d  = y_counter_q;
+    done_q       = 1'b0;
+    kernel_valid = 1'b0;
+
     case (current_state)
       IDLE: begin
         x_counter_d = '0;
         y_counter_d = '0;
-        done_q = '0;
-        kernel_valid = '0;
         if (start_i) begin
           next_state = CALCULATE;
         end
-      end 
-      
+      end
+
       CALCULATE: begin
+        next_state = CALCULATE;
         if (pixel_valid_i) begin
-          x_counter_d = x_counter_q + 1;
           kernel_valid = x_inbounds && y_inbounds;
           if (x_counter_q == IMAGE_LEN - 1) begin
             x_counter_d = '0;
-            y_counter_d = y_counter_q + 1;
             if (y_counter_q == IMAGE_HEIGHT - 1) begin
-              next_state = IDLE;
-              done_q = '1;
+              y_counter_d = '0;
+              next_state  = IDLE;
+              done_q      = 1'b1;
+            end else begin
+              y_counter_d = y_counter_q + 1'b1;
             end
+          end else begin
+            x_counter_d = x_counter_q + 1'b1;
           end
         end
       end
+
       default: begin
-        x_counter_d = '0;
-        y_counter_d = '0;
-        done_q = '0;
-        kernel_valid = '0;
+        next_state   = IDLE;
+        x_counter_d  = '0;
+        y_counter_d  = '0;
+        done_q       = 1'b0;
+        kernel_valid = 1'b0;
       end
     endcase
-    // TODO Write a case statement here to decode the next state logic
-    // This is the 1st process in your two process FSM
   end
 
   // This masks the kernel to make things easier to read 
